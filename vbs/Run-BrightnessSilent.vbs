@@ -1,2 +1,2 @@
 Set WshShell = CreateObject("WScript.Shell")
-WshShell.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ""C:\Github\training-powershell-scripts\System\BrightnessLevelAutomation.ps1""", 0, False
+WshShell.Run "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File ""C:\LocalScripts\BrightnessLevelAutomation.ps1""", 0, False
