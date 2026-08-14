@@ -11,6 +11,7 @@ training-scripts/
 │
 ├── powershell/
 │   ├── Files/
+<<<<<<< HEAD
 │   │   └── Get-FolderReport.ps1             # File size analysis & custom reporting
 │   │
 │   ├── Services/
@@ -24,6 +25,21 @@ training-scripts/
 │   └── Run-BrightnessSilent.vbs             # Silent background launcher for PowerShell scripts
 │
 └── README.md                                # Repository documentation
+=======
+│   │   └── Get-FolderReport.ps1            # File size analysis & custom reporting
+│   │
+│   ├── Services/
+│   │   └── Get-ServiceHealthReport.ps1     # Service health auditing & auto-restart remediation
+│   │
+│   └── System/
+│       ├── BrightnessLevelAutomation.ps1  # Automated screen brightness control via CIM
+│       └── Get-SystemHealthReport.ps1      # Disk space & OS health auditing via CIM
+│
+├── vbs/
+│   └── Run-BrightnessSilent.vbs            # Silent background launcher for PowerShell scripts
+│
+└── README.md                               # Repository documentation
+>>>>>>> 4b055be422c86611bafd60d710dfcbcf01fc5bdf
 ```
 
 ---
@@ -72,16 +88,17 @@ training-scripts/
 
 **1. Run System Health Audit with Verbose Output**
 
-```powershell
+\```powershell
 # Load the function into your PowerShell session
 . .\powershell\System\Get-SystemHealthReport.ps1
 
 # Execute health check with a custom 20% critical threshold
 Get-SystemHealthReport -MinFreePercent 20 -Verbose
-```
+\```
 
 **2. Audit and Auto-Restart Stopped Windows Services**
 
+<<<<<<< HEAD
 ```powershell
 # Load the function into your PowerShell session
 . .\powershell\Services\Get-ServiceHealthReport.ps1
@@ -94,18 +111,39 @@ Get-ServiceHealthReport -AutoRestart -Verbose
 
 ```powershell
 # Load the function into your PowerShell session
+=======
+\```powershell
+# Load the function into your PowerShell session
+. .\powershell\Services\Get-ServiceHealthReport.ps1
+
+# Initiate the function with auto-remediation enabled
+Get-ServiceHealthReport -AutoRestart -Verbose
+\```
+
+**3. Analyze Folder and Export Report to CSV**
+
+\```powershell
+# Load the function into your PowerShell session
+>>>>>>> 4b055be422c86611bafd60d710dfcbcf01fc5bdf
 . .\powershell\Files\Get-FolderReport.ps1
 
 # Scan C:\Windows for files larger than 5MB and export directly to CSV
 Get-FolderReport -Path 'C:\Windows' -SizeLimit 5MB | Export-Csv -Path 'C:\Temp\FolderReport.csv' -NoTypeInformation
-```
+\```
 
 **4. Trigger Silent Brightness Automation via VBScript**
 
+<<<<<<< HEAD
 ```powershell
 # Execute the silent wrapper (used by Windows Task Scheduler)
 wscript.exe "C:\Github\training-scripts\vbs\Run-BrightnessSilent.vbs"
 ```
+=======
+\```powershell
+# Execute the silent wrapper (used by Windows Task Scheduler)
+wscript.exe "C:\Github\training-scripts\vbs\Run-BrightnessSilent.vbs"
+\```
+>>>>>>> 4b055be422c86611bafd60d710dfcbcf01fc5bdf
 
 ---
 
